@@ -69,14 +69,14 @@ t-statistic of the long/short return. 1,746–2,379 test stock-days and 18–20 
 
 | target | horizon | tweets only: edge (pp) | t | volatility only: edge (pp) | t | all: edge (pp) | t |
 |---|---|---|---|---|---|---|---|
-| raw | 1d | +0.7 | 0.64 | +0.5 | 0.95 | 0.0 | 1.86 |
-| raw | 2d | +1.1 | 0.41 | −1.0 | −1.68 | +1.5 | 1.76 |
-| raw | 3d | +2.0 | 1.07 | +1.8 | −0.36 | +2.8 | 2.08 |
-| raw | 7d | +1.1 | 1.35 | **+6.0** | 3.21 | +4.1 | 3.33 |
-| excess | 1d | −0.5 | −0.40 | +1.3 | 1.21 | −0.7 | 0.97 |
-| excess | 2d | +1.2 | 0.85 | +1.3 | 0.49 | +0.9 | 0.95 |
-| excess | 3d | +0.9 | 1.58 | +1.5 | 1.41 | +2.1 | 2.15 |
-| excess | 7d | −0.4 | 1.81 | +1.3 | 1.86 | +1.1 | 2.59 |
+| raw | 1d | +0.7 | 0.76 | +0.5 | 0.95 | +0.1 | 1.85 |
+| raw | 2d | +1.3 | 0.47 | −1.0 | −1.68 | +1.7 | 1.79 |
+| raw | 3d | +2.0 | 1.28 | +1.8 | −0.36 | +3.1 | 1.98 |
+| raw | 7d | +0.7 | 1.17 | **+6.0** | 3.21 | +4.4 | 3.32 |
+| excess | 1d | +0.5 | −0.34 | +1.3 | 1.21 | −0.5 | 1.04 |
+| excess | 2d | +1.2 | 1.29 | +1.3 | 0.49 | +0.6 | 1.14 |
+| excess | 3d | +0.7 | 1.31 | +1.5 | 1.41 | +2.3 | 2.32 |
+| excess | 7d | −0.5 | 1.63 | +1.3 | 1.86 | +0.8 | 2.51 |
 
 ![walk-forward edges](docs/figures/walk_forward_edges.png)
 
@@ -87,10 +87,10 @@ How to read the table:
 
 - **Tweet features alone never beat the baseline by more than 2 pp.**
   - None of the 8 logistic-regression configurations has |t| > 2.
-  - The random forest is no better: its tweet-only raw-return edges are +0.2, +1.4, +0.7
-    and +0.8 pp.
+  - The random forest is no better: its tweet-only raw-return edges are −0.2, +1.2, +1.0
+    and +0.9 pp.
   - Adding spaCy part-of-speech shares (`--pos`) does not help: the tweet-only raw-return
-    edges become +0.9, +0.9, +0.7 and −0.4 pp.
+    edges become −0.6, +1.0, +1.2 and −0.1 pp.
 - **The one large number is not about tweets.**
   - The 7-day raw-return result (+6.0 pp, t = 3.2) uses only the stock's trailing
     volatility.
@@ -99,7 +99,7 @@ How to read the table:
     direction is the likely explanation; it is not a tweet signal. It also disappears for
     excess returns (+1.3 pp).
 - **Look-ahead from shuffled cross-validation.** The same models evaluated with shuffled
-  5-fold CV look better: the all-features, 1-day edge is +2.4 pp shuffled against 0.0
+  5-fold CV look better: the all-features, 1-day edge is +2.2 pp shuffled against +0.1
   walk-forward. Random splits let the model train on other stocks from the *same day* it is
   tested on, and on overlapping multi-day returns.
 

@@ -42,5 +42,5 @@ def release_text(
 def release_file(tmp_path):
     path = tmp_path / "data" / "reduced_dataset-release.csv"
     path.parent.mkdir()
-    path.write_text(release_text(), encoding="latin-1")
+    path.write_text(release_text(), encoding="utf-8")
     return path

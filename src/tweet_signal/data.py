@@ -107,7 +107,7 @@ def parse_release(text: str) -> pd.DataFrame:
 
 def read_release(path: str | Path) -> pd.DataFrame:
     """Read and parse a downloaded release file."""
-    text = Path(path).read_text(encoding="latin-1")
+    text = Path(path).read_text(encoding="utf-8")
     df = parse_release(text)
     log.info("parsed %d tweets, dropped %d malformed records", len(df), df.attrs["dropped"])
     return df
