@@ -40,6 +40,16 @@ def test_read_release_from_file(release_file):
     assert len(read_release(release_file)) == 40 * 4 * 3
 
 
+def test_read_release_decodes_emoji_and_accents(tmp_path):
+    path = tmp_path / "r.csv"
+    tweet = "Nestlé \U0001f680"
+    row = f"0,{tweet},Nestle,31/01/2017,100,0.01,0.01,0.01,0.01,1e6,12,15,1,0.3,@x"
+    path.write_text(f"{HEADER}\n{row}\n", encoding="utf-8")
+    df = tweet_features(read_release(path))
+    assert df["tweet"].tolist() == [tweet]
+    assert df["n_chars"].tolist() == [len(tweet)]
+
+
 def test_tweet_features():
     t = tweet_features(
         pd.DataFrame({"tweet": ["RT @a hello world https://x.co #win #now", "plain"]})

@@ -19,7 +19,8 @@ def load_tweets(cache_dir: str | Path = "data", with_pos: bool = False) -> pd.Da
     """Download (if needed) and parse the tweets; optionally add cached POS shares."""
     tweets = read_release(download(cache_dir))
     if with_pos:
-        cache = Path(cache_dir) / "pos_shares.csv"
+        # "utf8": caches named pos_shares.csv were tagged from wrongly decoded text.
+        cache = Path(cache_dir) / "pos_shares_utf8.csv"
         if cache.exists():
             pos = pd.read_csv(cache)
         else:
